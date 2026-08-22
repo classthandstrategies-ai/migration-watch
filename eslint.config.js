@@ -5,7 +5,11 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default [
-  { ignores: ['dist', 'node_modules'] },
+  // `._*` are macOS AppleDouble sidecar files, created automatically when the
+  // repo sits on a non-HFS volume (exFAT, SMB). They shadow real sources —
+  // `src/._App.jsx` next to `src/App.jsx` — and are binary, so linting them
+  // fails to parse and buries genuine findings.
+  { ignores: ['dist', 'node_modules', '**/._*'] },
   js.configs.recommended,
   {
     files: ['**/*.{js,jsx,mjs}'],
