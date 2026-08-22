@@ -4,13 +4,23 @@ import Timeline from './components/Timeline.jsx';
 import Legend from './components/Legend.jsx';
 import DetailPanel from './components/DetailPanel.jsx';
 import EducationPanel from './components/EducationPanel.jsx';
-import { dataset, allTracks, formatDate } from './lib/dataset.js';
+import { dataset, allTracks, formatDate, filterStudies, GROUPS } from './lib/dataset.js';
 
 // Seconds of wall-clock for a full 0→100% journey at 1× speed.
 const FULL_JOURNEY_MS = 26000;
 
 const trackByKey = new Map(allTracks.map((t) => [t.key, t]));
 const totalIndividuals = allTracks.length;
+const allStudyIds = () => new Set(dataset.studies.map((s) => s.id));
+
+// Group counts are taken from the full set, so the chips read as a stable index
+// of what exists rather than of what the current search happens to match.
+const GROUP_COUNTS = {
+  All: dataset.studies.length,
+  ...Object.fromEntries(
+    GROUPS.map((g) => [g, dataset.studies.filter((s) => s.group === g).length])
+  ),
+};
 
 // Real date at the marker head, interpolated by index along the track.
 function tsAtProgress(points, progress) {
@@ -31,7 +41,10 @@ export default function App() {
   const [selectedKey, setSelectedKey] = useState(null);
   const [hoveredKey, setHoveredKey] = useState(null);
   const [focusTarget, setFocusTarget] = useState(null);
-  const [visible, setVisible] = useState(() => new Set(dataset.studies.map((s) => s.id)));
+  const [visible, setVisible] = useState(allStudyIds);
+  const [query, setQuery] = useState('');
+  const [group, setGroup] = useState('All');
+  const [sort, setSort] = useState('distance');
 
   // Refs keep the rAF loop free of stale state without restarting each frame.
   const progressRef = useRef(0);
@@ -70,6 +83,18 @@ export default function App() {
       return next;
     });
   };
+
+  const shownStudies = useMemo(
+    () => filterStudies(dataset.studies, { query, group, sort }),
+    [query, group, sort]
+  );
+
+  // The map draws a species only when it survives the current search/filter AND
+  // is toggled on, so narrowing the list narrows the map to match.
+  const mapVisible = useMemo(() => {
+    const inFilter = new Set(shownStudies.map((s) => s.id));
+    return new Set([...visible].filter((id) => inFilter.has(id)));
+  }, [shownStudies, visible]);
 
   const selected = selectedKey ? trackByKey.get(selectedKey) : null;
   const headTs = useMemo(
@@ -143,7 +168,7 @@ export default function App() {
                 progress={progress}
                 selectedKey={selectedKey}
                 hoveredKey={hoveredKey}
-                visible={visible}
+                visible={mapVisible}
                 focusTarget={focusTarget}
                 onSelect={setSelectedKey}
                 onHover={setHoveredKey}
@@ -160,18 +185,38 @@ export default function App() {
             />
             <p className="px-1 font-rubik text-[12px] leading-relaxed text-charcoal">
               Drag to pan · scroll or use the buttons to zoom · click any path to inspect it. The
-              timeline is a normalised <em>journey progress</em>, not a calendar — the two studies
-              span different years, so each animal advances along its own recorded route together.
+              timeline is a normalised <em>journey progress</em>, not a calendar — these{' '}
+              {dataset.studies.length} studies span different decades, so each animal advances along
+              its own recorded route together.
             </p>
           </div>
 
-          <aside className="flex flex-col gap-4">
+          {/* The list scrolls against a map that stays put, so a species picked
+              at the bottom of the list is still visible on the map. */}
+          <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
             <div>
-              <h2 className="mb-2 font-rubik text-[12px] font-semibold uppercase tracking-[0.14em] text-charcoal">
-                Tracked species
-              </h2>
+              <div className="mb-2 flex items-baseline justify-between gap-2">
+                <h2 className="font-rubik text-[12px] font-semibold uppercase tracking-[0.14em] text-charcoal">
+                  Tracked species
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setVisible(allStudyIds())}
+                  disabled={visible.size === dataset.studies.length}
+                  className="font-rubik text-[12px] font-medium text-charcoal underline underline-offset-2 transition-colors hover:text-ink-black disabled:pointer-events-none disabled:opacity-0"
+                >
+                  Show all
+                </button>
+              </div>
               <Legend
-                studies={dataset.studies}
+                shown={shownStudies}
+                counts={GROUP_COUNTS}
+                query={query}
+                onQuery={setQuery}
+                group={group}
+                onGroup={setGroup}
+                sort={sort}
+                onSort={setSort}
                 visible={visible}
                 onToggle={toggleStudy}
                 focusTarget={focusTarget}
