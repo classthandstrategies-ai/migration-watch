@@ -7,11 +7,15 @@
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/classthandstrategies-ai/migration-watch)
 [![License: MIT](https://img.shields.io/badge/License-MIT-000000.svg)](LICENSE)
 
+[**Live demo →**](https://migration-watch.vercel.app) · 22 species · 174 animals · 100% real, openly-licensed data
+
+![Migration Watch — a world map tracing the real recorded migrations of 22 species](docs/hero.png)
+
 Migration Watch traces the journeys of GPS- and satellite-tagged wild animals
 across a calm, documentary-style world map. Press play and watch waved
 albatrosses loop out to the Humboldt Current, white storks pour down the western
 European flyway, blue whales range the Pacific and caribou cross the Arctic —
-every line is a journey that genuinely happened, drawn from 13 datasets the
+every line is a journey that genuinely happened, drawn from 22 datasets the
 researchers shared under open licences.
 
 > **Honest by design:** this is a **replay of real recorded historical data**,
@@ -22,34 +26,69 @@ researchers shared under open licences.
 
 ## 📸 Screenshots
 
-> _Add a screenshot or short GIF here once deployed._ Suggested captures:
->
-> - `docs/hero.png` — the full landing view with the world map mid-replay
-> - `docs/selected.png` — a track selected, showing the detail panel
-> - `docs/demo.gif` — a few seconds of the timeline playing
->
-> Place files under `docs/` and reference them, e.g. `![Migration Watch](docs/hero.png)`.
+**The replay** — every routine traced from real recorded fixes, with a scrubbable timeline:
+
+![Migration Watch landing view with the animated world map](docs/hero.png)
+
+**Click any track** — the species, source study, recorded distance, fix count, dates, licence and DOI:
+
+![A selected track showing the species legend and the detail panel](docs/detail.png)
+
+> _Tip: a short screen-capture GIF of the timeline playing makes a great addition — drop it in as `docs/demo.gif` and reference it here._
 
 ## 🔗 Live demo
 
-**▶︎ https://classthandstrategies-ai.github.io/migration-watch/**
+- **Vercel (primary):** **https://migration-watch.vercel.app**
+- **GitHub Pages (mirror):** https://classthandstrategies-ai.github.io/migration-watch/
 
-Auto-deployed from `main` via GitHub Actions (GitHub Pages). The project is also
-one-click deployable to Vercel — see [Deployment](#-deployment).
+Both auto-update from `main` — Vercel via its Git integration, Pages via the
+[deploy workflow](.github/workflows/deploy.yml). See [Deployment](#-deployment).
 
 ---
 
 ## ✨ Features
 
-- **Real tracking data** — genuine GPS/Argos fixes from **13 openly-licensed Movebank studies** spanning seabirds, raptors, shorebirds, waterfowl, a songbird, land and marine mammals, a fruit bat, a sea turtle and a blue whale — bundled locally with full citations, DOIs and licences.
+- **Real tracking data** — genuine GPS/Argos fixes from **22 openly-licensed Movebank studies** spanning seabirds, raptors, shorebirds, waterfowl, a songbird, land and marine mammals, a fruit bat, sea turtles and a blue whale — bundled locally with full citations, DOIs and licences.
 - **Animated path tracing** — each individual's route is progressively drawn along its real recorded coordinates as the timeline advances.
 - **Scrubbable timeline** — play/pause, drag to scrub, and 0.5×–4× playback speeds. Progress is a normalised _journey progress_ (the studies span different years), with the selected animal's **real head-position date** shown alongside.
 - **Click to inspect** — select any path or marker to see species, source study, total distance recorded, number of GPS fixes, tracking duration, dates, licence and DOI.
 - **Pan & zoom** — drag to pan, scroll/buttons to zoom, and a one-click "Focus" to fly to each species' region.
-- **Species filter & legend** — toggle each study on/off.
+- **Species search, filter & legend** — search by species, genus or region, narrow to a taxonomic group (birds / mammals / reptiles), sort by distance recorded, and toggle each study on/off. Filtering narrows the map and the list together.
 - **Educational panel** — how animal tracking works and why it matters for conservation, with prominent attribution.
 - **Clear data provenance** — "recorded historical, not live" is stated in the announcement bar, the timeline note, and the footer.
 - **Earthy editorial design** — the "Evergreen" system: warm linen canvas, Playfair Display headlines, a single sage-mint botanical accent, no map clutter.
+
+## 🦅 Tracked species
+
+22 openly-licensed Movebank studies, 174 individuals, across the tree of life —
+14 birds, 6 mammals and 2 reptiles:
+
+| Species | Scientific name | Region | Individuals | Licence |
+| --- | --- | --- | ---: | --- |
+| Waved Albatross | _Phoebastria irrorata_ | Galápagos ↔ Peru & Ecuador coast | 10 | CC0 1.0 |
+| White Stork | _Ciconia ciconia_ | SW Germany ↔ Iberia & sub-Saharan Africa | 10 | CC0 1.0 |
+| Osprey | _Pandion haliaetus_ | North ↔ South America | 10 | CC0 1.0 |
+| Lesser Black-backed Gull | _Larus fuscus_ | NW Europe ↔ Africa | 10 | CC0 1.0 |
+| Black-tailed Godwit | _Limosa limosa_ | Europe ↔ West Africa flyway | 10 | CC0 1.0 |
+| African Cuckoo | _Cuculus gularis_ | Sub-Saharan Africa | 5 | CC0 1.0 |
+| White-fronted Goose | _Anser albifrons_ | Arctic ↔ temperate Eurasia | 7 | CC0 1.0 |
+| Bald Eagle | _Haliaeetus leucocephalus_ | North America | 6 | CC BY-NC |
+| Common Crane | _Grus grus_ | N Europe / Russia ↔ Iberia & N Africa | 8 | CC BY |
+| Montagu's Harrier | _Circus pygargus_ | Europe ↔ Sahel, West Africa | 8 | CC0 1.0 |
+| European Honey Buzzard | _Pernis apivorus_ | Finland ↔ Central & West Africa | 8 | CC BY-NC |
+| Red Knot | _Calidris canutus_ | Arctic ↔ Atlantic Americas | 8 | CC0 1.0 |
+| Gull-billed Tern | _Gelochelidon nilotica_ | W North America ↔ Latin America | 6 | CC0 1.0 |
+| Whooper Swan | _Cygnus cygnus_ | N Europe ↔ temperate wintering lakes | 7 | CC0 1.0 |
+| Caribou | _Rangifer tarandus_ | North American Arctic / boreal | 10 | CC0 1.0 |
+| Blue Whale | _Balaenoptera musculus_ | Eastern North Pacific | 8 | CC0 1.0 |
+| California Sea Lion | _Zalophus californianus_ | California Current, NE Pacific | 8 | CC0 1.0 |
+| Straw-coloured Fruit Bat | _Eidolon helvum_ | Sub-Saharan Africa | 4 | CC0 1.0 |
+| Plains Zebra | _Equus burchellii_ | Botswana / Namibia | 7 | CC0 1.0 |
+| Pronghorn | _Antilocapra americana_ | Western North America (Greater Yellowstone) | 8 | CC0 1.0 |
+| Green Sea Turtle | _Chelonia mydas_ | Chagos Archipelago, W Indian Ocean | 8 | CC0 1.0 |
+| Loggerhead Turtle | _Caretta caretta_ | Mediterranean, open ocean gyres | 8 | CC0 1.0 |
+
+Full citations and DOIs for every dataset are in [Credits & acknowledgments](#-credits--acknowledgments) and in the app's in-page **Sources** panel.
 
 ## 🛠 Tech stack
 
@@ -168,9 +207,10 @@ licensed and properly attributed**.
 
 ## 🚢 Deployment
 
-Optimized for **Vercel** (zero-config static SPA). [`vercel.json`](vercel.json)
-sets the framework (`vite`), build command (`npm run build`), output directory
-(`dist`), and SPA rewrites.
+Optimized for **Vercel** (zero-config static SPA) and **live in production at
+https://migration-watch.vercel.app**. [`vercel.json`](vercel.json) sets the
+framework (`vite`), build command (`npm run build`), output directory (`dist`),
+and SPA rewrites.
 
 **One-click deploy:**
 
