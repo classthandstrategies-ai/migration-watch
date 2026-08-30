@@ -45,15 +45,15 @@ then re-running fetch + build.
 
 ### Key files
 
-| Area | File |
-|------|------|
-| App shell, state, filter→map wiring | `src/App.jsx` |
-| Species panel: search / chips / sort / scroll list | `src/components/Legend.jsx` |
-| Selected-track detail (stat strip) | `src/components/DetailPanel.jsx` |
-| Player: transport / scrubber / speed | `src/components/Timeline.jsx` |
-| Map rendering | `src/components/WorldMap.jsx` |
-| Dataset decoration, palette, filter/sort helpers | `src/lib/dataset.js` |
-| Shipped data | `src/data/tracks.json` |
+| Area                                               | File                             |
+| -------------------------------------------------- | -------------------------------- |
+| App shell, state, filter→map wiring                | `src/App.jsx`                    |
+| Species panel: search / chips / sort / scroll list | `src/components/Legend.jsx`      |
+| Selected-track detail (stat strip)                 | `src/components/DetailPanel.jsx` |
+| Player: transport / scrubber / speed               | `src/components/Timeline.jsx`    |
+| Map rendering                                      | `src/components/WorldMap.jsx`    |
+| Dataset decoration, palette, filter/sort helpers   | `src/lib/dataset.js`             |
+| Shipped data                                       | `src/data/tracks.json`           |
 
 ---
 
@@ -68,6 +68,7 @@ birds (shorebirds, raptors, waterfowl), mammals (zebra, pronghorn) and a second
 reptile (loggerhead).
 
 Pipeline hardening in `fetch-repository.mjs`:
+
 - **CLI id-filter** — `node scripts/fetch-repository.mjs crane zebra` fetches only
   named targets, so re-running for new species doesn't re-download the working set.
 - **curl fallback** in `downloadText()` — Node's `fetch` (undici) was dropping the
@@ -84,7 +85,7 @@ komoot & Tripadvisor; media players like VEED, Descript, Kajabi):
   (`All 22 · Birds 14 · Mammals 6 · Reptiles 2`) + result-count header + sort
   (Distance recorded / A–Z / Most tracked) + independently scrolling list.
 - **`DetailPanel.jsx`** — komoot-style horizontal stat strip (`km recorded | days
-  | fixes`) with the live "position date" broken out into a sage-mint band (it's
+| fixes`) with the live "position date" broken out into a sage-mint band (it's
   the one value that moves as the replay runs).
 - **`Timeline.jsx`** — restart + play transport, percent ruler under the scrubber,
   playback speed as a bordered segmented control.
@@ -95,6 +96,7 @@ komoot & Tripadvisor; media players like VEED, Descript, Kajabi):
 
 The repo lives on an exFAT volume, which spawns `._*` sidecar files and flips the
 executable bit on files. Fixed:
+
 - `**/._*` ignored in `eslint.config.js`, `.prettierignore`, `.gitignore`.
 - `git config core.fileMode false` set locally so exFAT permission-bit flips
   (100644→100755) don't show as spurious diffs.
@@ -108,9 +110,9 @@ executable bit on files. Fixed:
   Mapping "all" would mean fabricating coordinates — which breaks the core
   promise. Chosen direction: grow the real, cited set. (User-confirmed.)
 - **Three species dropped, on purpose:**
-  - *Bar-tailed godwit* — its package is **geolocator** data with non-standard
+  - _Bar-tailed godwit_ — its package is **geolocator** data with non-standard
     columns the CSV parser doesn't read. Would need a custom parser.
-  - *Egyptian vulture* (104 MB) and *long-billed curlew* (205 MB) — only location
+  - _Egyptian vulture_ (104 MB) and _long-billed curlew_ (205 MB) — only location
     files exceed the 35 MB `MAX_BYTES` cap in `fetch-repository.mjs`.
 - **Palette expanded 16 → 24 colors** (`src/lib/dataset.js`) — with 22 species and
   `i % PALETTE.length`, species 17–22 would have shared exact hues with 1–6.
@@ -138,9 +140,9 @@ executable bit on files. Fixed:
 ## 5. Known issues / caveats (read before trusting numbers)
 
 1. **`distanceKm` is cumulative path length, not migration distance.** It sums
-   *every* fix-to-fix hop over the whole tracking period, including daily
-   foraging — so figures like *Osprey 390,992 km* or *Montagu's Harrier 534,030
-   km* are real but misleading to a lay reader (that's ~13× Earth's
+   _every_ fix-to-fix hop over the whole tracking period, including daily
+   foraging — so figures like _Osprey 390,992 km_ or _Montagu's Harrier 534,030
+   km_ are real but misleading to a lay reader (that's ~13× Earth's
    circumference). This **predates this session** (Osprey was already like this at
    `main`). The sort label was softened to "Distance recorded" and rows say
    "X km recorded", but the underlying figure is unchanged. A proper fix =
