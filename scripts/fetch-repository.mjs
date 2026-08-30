@@ -20,6 +20,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const RAW_DIR = resolve(__dirname, 'raw');
@@ -132,8 +133,7 @@ const TARGETS = [
   },
   {
     id: 'bar_tailed_godwit',
-    query: 'bar-tailed godwit',
-    match: 'bar-tailed',
+    uuid: 'ecb87f98-e535-4b7f-9ea1-7b1e3f2edb2a',
     common: 'Bar-tailed Godwit',
     region: 'Alaska ↔ New Zealand (Pacific)',
     blurb:
@@ -193,6 +193,78 @@ const TARGETS = [
     blurb:
       "Africa's great mammal migration by air — fruit bats travel in vast numbers between roosts, dispersing seeds across the continent.",
   },
+  {
+    id: 'crane',
+    uuid: 'e82ecc51-ad30-4e52-b956-47b51a3ee19a',
+    common: 'Common Crane',
+    region: 'N Europe / Russia ↔ Iberia & N Africa',
+    blurb:
+      'A tall, trumpeting waterbird that migrates in great skeins along traditional flyways between northern breeding bogs and southern wintering grounds.',
+  },
+  {
+    id: 'harrier',
+    uuid: '4175f5fa-e73c-43d9-93f2-f4e718225b9c',
+    common: "Montagu's Harrier",
+    region: 'Europe ↔ Sahel, West Africa',
+    blurb:
+      'A slender raptor of open country that crosses the Sahara twice a year between European farmland and African wintering grounds.',
+  },
+  {
+    id: 'honey_buzzard',
+    uuid: 'aae3de22-4736-45c0-bfcb-af0a4d57ba0f',
+    common: 'European Honey Buzzard',
+    region: 'Finland ↔ Central & West Africa',
+    blurb:
+      'A wasp-nest specialist that funnels south each autumn from Fennoscandia across the Mediterranean deep into equatorial Africa.',
+  },
+  {
+    id: 'red_knot',
+    uuid: '26ea7642-c0d2-4efb-93f8-8d77654c7360',
+    common: 'Red Knot',
+    region: 'Arctic ↔ Atlantic Americas',
+    blurb:
+      'A stout shorebird famous for marathon flights along the Atlantic Americas flyway between Arctic breeding grounds and southern coasts.',
+  },
+  {
+    id: 'gull_billed_tern',
+    uuid: '45d97e62-3f55-4c01-95f0-6bfd362101eb',
+    common: 'Gull-billed Tern',
+    region: 'W North America ↔ Latin America',
+    blurb:
+      'A marsh-and-coast tern that migrates from western North American breeding colonies to wintering shores in Mexico and Central America.',
+  },
+  {
+    id: 'loggerhead',
+    uuid: '9500806c-2712-4906-99d3-64a46c1f877b',
+    common: 'Loggerhead Turtle',
+    region: 'Open ocean gyres',
+    blurb:
+      'A wide-ranging sea turtle whose satellite tracks trace long oceanic loops between nesting beaches and distant foraging grounds.',
+  },
+  {
+    id: 'whooper_swan',
+    uuid: 'c9122aaa-745a-41a5-aa98-25ccc9964f52',
+    common: 'Whooper Swan',
+    region: 'N Europe ↔ temperate wintering lakes',
+    blurb:
+      'A large migratory swan that moves between northern breeding waters and milder wintering lakes and coasts, recorded fix by fix.',
+  },
+  {
+    id: 'zebra',
+    uuid: 'c9b4f9b5-875a-4b61-a5d6-c2e59ffe0aca',
+    common: 'Plains Zebra',
+    region: "Botswana / Namibia (Burchell's zebra)",
+    blurb:
+      "Undertakes one of Africa's longest terrestrial migrations, trekking hundreds of kilometres between wet- and dry-season ranges.",
+  },
+  {
+    id: 'pronghorn',
+    uuid: '0b812dab-840b-4940-af5d-98cf2c5f9f63',
+    common: 'Pronghorn',
+    region: 'Western North America (Greater Yellowstone)',
+    blurb:
+      "North America's fastest land animal, following ancient overland corridors between summer and winter ranges across the western sagebrush.",
+  },
 ];
 
 // --- helpers ---------------------------------------------------------------
@@ -201,6 +273,22 @@ async function getJSON(url) {
   const res = await fetch(url, { headers: { Accept: 'application/json' } });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   return res.json();
+}
+
+// Download a text body (the location CSV). Some larger repository bitstreams
+// drop the keepalive connection under Node's fetch ("terminated"); curl streams
+// them reliably, so fall back to it before giving up.
+async function downloadText(url) {
+  try {
+    const res = await fetch(url, { headers: { Connection: 'close' } });
+    if (!res.ok) throw new Error(`${res.status}`);
+    return await res.text();
+  } catch {
+    return execFileSync('curl', ['-sL', '--max-time', '300', url], {
+      maxBuffer: 512 * 1024 * 1024,
+      encoding: 'utf8',
+    });
+  }
 }
 
 // Return an ordered list of candidate package UUIDs to try (first match wins,
@@ -325,7 +413,7 @@ async function fetchTarget(t) {
   if (!item || !loc) throw new Error('no candidate with a usable location CSV under size cap');
   const md = item.metadata || {};
 
-  const csv = await (await fetch(loc._links.content.href)).text();
+  const csv = await downloadText(loc._links.content.href);
   const { individuals, taxon } = parseCsv(csv);
 
   const doiRaw = mv(md, 'dc.identifier.doi') || '';
@@ -351,8 +439,12 @@ async function fetchTarget(t) {
 
 // --- run -------------------------------------------------------------------
 mkdirSync(RAW_DIR, { recursive: true });
+// Optional CLI args select a subset of targets by id (e.g. `node
+// fetch-repository.mjs crane zebra`); with no args, every target is fetched.
+const only = process.argv.slice(2);
+const selected = only.length ? TARGETS.filter((t) => only.includes(t.id)) : TARGETS;
 const results = [];
-for (const t of TARGETS) {
+for (const t of selected) {
   try {
     const r = await fetchTarget(t);
     results.push(r);
@@ -365,4 +457,4 @@ for (const t of TARGETS) {
     console.log(`✗ ${t.id.padEnd(22)} FAILED: ${e.message}`);
   }
 }
-console.log(`\nFetched ${results.length}/${TARGETS.length} repository datasets into scripts/raw/`);
+console.log(`\nFetched ${results.length}/${selected.length} repository datasets into scripts/raw/`);

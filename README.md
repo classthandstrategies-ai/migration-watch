@@ -8,7 +8,11 @@
 [![Node](https://img.shields.io/badge/node-%E2%89%A518-339933.svg?logo=node.js&logoColor=white)](package.json)
 [![Top language](https://img.shields.io/github/languages/top/classthandstrategies-ai/migration-watch)](package.json)
 
-**Live demo:** https://classthandstrategies-ai.github.io/migration-watch/
+**Live demo:** https://classthandstrategies-ai.github.io/migration-watch/ · 22 species · 174 animals · 100% real, openly-licensed data
+
+![Migration Watch — a world map tracing the real recorded migrations of 22 species](docs/hero.png)
+
+> **Honest by design:** this is a **replay of real recorded historical data**, not a live/real-time feed. The UI says so prominently, because accurate labelling matters more than the illusion of live tracking.
 
 ---
 
@@ -16,18 +20,55 @@
 
 Migration Watch is a static, single-page React app that draws real GPS and satellite (Argos) tracking data on a world map and lets you replay it. Press play and watch waved albatrosses loop out to the Humboldt Current, white storks pour down the western European flyway, blue whales range the Pacific, and caribou cross the boreal Arctic — every line traces a route an actual tagged animal flew, swam, or walked.
 
-The data comes from **13 openly-licensed studies** hosted on [Movebank](https://www.movebank.org) — a free animal-tracking database maintained by the Max Planck Institute of Animal Behavior — covering **106 tracked individuals** across seabirds, raptors, shorebirds, waterfowl, a songbird, a fruit bat, a sea turtle, a blue whale, and land and marine mammals. Every dataset ships with its citation, DOI, and licence, and the app states clearly that this is a **replay of real historical data, not a live feed**.
+**Click any track** to inspect it — species, source study, recorded distance, fix count, dates, licence and DOI:
+
+![A selected track showing the species legend and the detail panel](docs/detail.png)
+
+The data comes from **22 openly-licensed studies** hosted on [Movebank](https://www.movebank.org) — a free animal-tracking database maintained by the Max Planck Institute of Animal Behavior — covering **174 tracked individuals** across seabirds, raptors, shorebirds, waterfowl, a songbird, a fruit bat, sea turtles, a blue whale, and land and marine mammals. Every dataset ships with its citation, DOI, and licence, and the app states clearly that this is a **replay of real historical data, not a live feed**.
 
 ## Features
 
-- **Real tracking data** — genuine GPS/Argos fixes from 13 Movebank studies, bundled locally in `src/data/tracks.json` with full citations, DOIs, and licences (mostly CC0 1.0; one study is CC BY-NC 4.0).
+- **Real tracking data** — genuine GPS/Argos fixes from 22 openly-licensed Movebank studies spanning seabirds, raptors, shorebirds, waterfowl, a songbird, land and marine mammals, a fruit bat, sea turtles, and a blue whale — bundled locally in `src/data/tracks.json` with full citations, DOIs, and licences.
 - **Animated path tracing** — each individual's route is progressively drawn along its real recorded coordinates as the timeline advances (`WorldMap.jsx`).
-- **Scrubbable timeline** — play/pause, drag to scrub, and 0.5×–4× playback speeds. Progress is a normalised _journey progress_ (the studies span different years), with the selected animal's real head-position date shown alongside (`Timeline.jsx`).
+- **Scrubbable timeline** — play/pause, restart, drag to scrub, and 0.5×–4× playback speeds. Progress is a normalised _journey progress_ (the studies span different decades), with the selected animal's real head-position date shown alongside (`Timeline.jsx`).
 - **Click to inspect** — select any path or marker to see species, source study, total distance recorded, GPS fix count, tracking duration, first/last fix dates, licence, and DOI (`DetailPanel.jsx`).
-- **Species filter & focus** — toggle any of the 13 species on or off, and fly the map to a species' region with one click (`Legend.jsx`).
+- **Species search, filter, and focus** — search by species, genus, or region; narrow to a taxonomic group (birds / mammals / reptiles); sort by distance recorded; toggle any study on or off; and fly the map to a species' region with one click. Filtering narrows the map and the list together (`Legend.jsx`).
 - **Pan & zoom** — drag to pan, scroll or use the on-screen buttons to zoom.
 - **Educational panel** — a short explainer on how animal tracking works and why open sharing of movement data matters for conservation, with attribution treated as primary content (`EducationPanel.jsx`).
-- **Honest by design** — an announcement bar and footer state plainly that the map replays real historical fixes, not live tracking.
+- **Honest by design** — an announcement bar, timeline note, and footer state plainly that the map replays real historical fixes, not live tracking.
+- **Earthy editorial design** — the "Evergreen" system: warm linen canvas, Playfair Display headlines, a single sage-mint botanical accent, no map clutter. See [DESIGN.md](DESIGN.md).
+
+## Tracked species
+
+22 openly-licensed Movebank studies, 174 individuals, across the tree of life —
+14 birds, 6 mammals and 2 reptiles:
+
+| Species                  | Scientific name            | Region                                      | Individuals | Licence  |
+| ------------------------ | -------------------------- | ------------------------------------------- | ----------: | -------- |
+| Waved Albatross          | _Phoebastria irrorata_     | Galápagos ↔ Peru & Ecuador coast            |          10 | CC0 1.0  |
+| White Stork              | _Ciconia ciconia_          | SW Germany ↔ Iberia & sub-Saharan Africa    |          10 | CC0 1.0  |
+| Osprey                   | _Pandion haliaetus_        | North ↔ South America                       |          10 | CC0 1.0  |
+| Lesser Black-backed Gull | _Larus fuscus_             | NW Europe ↔ Africa                          |          10 | CC0 1.0  |
+| Black-tailed Godwit      | _Limosa limosa_            | Europe ↔ West Africa flyway                 |          10 | CC0 1.0  |
+| African Cuckoo           | _Cuculus gularis_          | Sub-Saharan Africa                          |           5 | CC0 1.0  |
+| White-fronted Goose      | _Anser albifrons_          | Arctic ↔ temperate Eurasia                  |           7 | CC0 1.0  |
+| Bald Eagle               | _Haliaeetus leucocephalus_ | North America                               |           6 | CC BY-NC |
+| Common Crane             | _Grus grus_                | N Europe / Russia ↔ Iberia & N Africa       |           8 | CC BY    |
+| Montagu's Harrier        | _Circus pygargus_          | Europe ↔ Sahel, West Africa                 |           8 | CC0 1.0  |
+| European Honey Buzzard   | _Pernis apivorus_          | Finland ↔ Central & West Africa             |           8 | CC BY-NC |
+| Red Knot                 | _Calidris canutus_         | Arctic ↔ Atlantic Americas                  |           8 | CC0 1.0  |
+| Gull-billed Tern         | _Gelochelidon nilotica_    | W North America ↔ Latin America             |           6 | CC0 1.0  |
+| Whooper Swan             | _Cygnus cygnus_            | N Europe ↔ temperate wintering lakes        |           7 | CC0 1.0  |
+| Caribou                  | _Rangifer tarandus_        | North American Arctic / boreal              |          10 | CC0 1.0  |
+| Blue Whale               | _Balaenoptera musculus_    | Eastern North Pacific                       |           8 | CC0 1.0  |
+| California Sea Lion      | _Zalophus californianus_   | California Current, NE Pacific              |           8 | CC0 1.0  |
+| Straw-coloured Fruit Bat | _Eidolon helvum_           | Sub-Saharan Africa                          |           4 | CC0 1.0  |
+| Plains Zebra             | _Equus burchellii_         | Botswana / Namibia                          |           7 | CC0 1.0  |
+| Pronghorn                | _Antilocapra americana_    | Western North America (Greater Yellowstone) |           8 | CC0 1.0  |
+| Green Sea Turtle         | _Chelonia mydas_           | Chagos Archipelago, W Indian Ocean          |           8 | CC0 1.0  |
+| Loggerhead Turtle        | _Caretta caretta_          | Mediterranean, open ocean gyres             |           8 | CC0 1.0  |
+
+Full citations and DOIs for every dataset are in [Data & attribution](#data--attribution) and in the app's in-page **Sources** panel.
 
 ## Tech stack
 
@@ -87,7 +128,7 @@ npm run format:check     # Prettier — check only (what CI runs)
 - **Press play** (it autoplays on load) to retrace every migration along its real route, or **scrub** the timeline to jump to any point.
 - Change **playback speed** with the 0.5×–4× chips.
 - **Click** any path or marker to open its detail panel — species, source study, distance, dates, licence, and DOI.
-- **Toggle** a species in the legend to show or hide it, and hit **Focus** to fly the map to its region.
+- **Search** by species, genus, or region, filter to a taxonomic group, or re-sort the list. **Toggle** a species to show or hide it, and hit **Focus** to fly the map to its region.
 - **Drag** to pan and **scroll** (or use the zoom buttons) to navigate the map.
 - Scroll down for the how-it-works explainer and full data attribution.
 
@@ -146,12 +187,12 @@ Bug reports, new openly-licensed datasets, design polish, and documentation fixe
 
 ## Deployment
 
-This repo auto-deploys to **GitHub Pages** on every push to `main` via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml); the live demo above is that deployment. It also ships a [`vercel.json`](vercel.json) for zero-config deployment on Vercel, and runs equally well on Netlify or any static host since the build output (`dist/`) is a plain static bundle.
+This repo auto-deploys to **GitHub Pages** on every push to `main` via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml); the live demo above is that deployment. It also deploys to **Vercel** (https://migration-watch.vercel.app) via the Git integration — [`vercel.json`](vercel.json) sets the framework (`vite`), build command, output directory (`dist`), and SPA rewrites. It runs equally well on Netlify or any static host since the build output is a plain static bundle.
 
 ## License
 
 - **Source code:** MIT — see [LICENSE](LICENSE).
-- **Tracking data:** the datasets bundled in `src/data/tracks.json` are **not** covered by the MIT license. Each was released by its owners via Movebank under its own open licence — CC0 1.0 Universal for 12 of the 13 studies, and CC BY-NC 4.0 for the Bald Eagle study. Full citations and DOIs are below and in the app's in-page sources panel.
+- **Tracking data:** the datasets bundled in `src/data/tracks.json` are **not** covered by the MIT license. Each was released by its owners via Movebank under its own open licence — CC0 1.0 Universal for 19 of the 22 studies, CC BY-NC 4.0 for the Bald Eagle and European Honey Buzzard studies, and CC BY 4.0 for the Common Crane study. Full citations and DOIs are below and in the app's in-page sources panel.
 
 ### Data & attribution
 
@@ -172,6 +213,15 @@ Tracking data accessed via the [Movebank public data API](https://github.com/mov
 | Blue Whale               | _Balaenoptera musculus_    | CC0 1.0      | Mate BR, Palacios DM, Irvine LM, Follett TM (2019). Movebank Data Repository. [10.5441/001/1.5ph88fk2](https://doi.org/10.5441/001/1.5ph88fk2)                                      |
 | California Sea Lion      | _Zalophus californianus_   | CC0 1.0      | Abrahms B (2017). Movebank Data Repository. [10.5441/001/1.hm5nk220](https://doi.org/10.5441/001/1.hm5nk220)                                                                        |
 | Straw-coloured Fruit Bat | _Eidolon helvum_           | CC0 1.0      | Dechmann DKN, Fahr J, Wikelski M (2014). Movebank Data Repository. [10.5441/001/1.62s17b4v](https://doi.org/10.5441/001/1.62s17b4v)                                                 |
+| Common Crane             | _Grus grus_                | CC BY 4.0    | Ilyashenko EI, Pokrovsky I, Ilyashenko VY, Korepov M, Fiedler W, Wikelski M (2024). Movebank Data Repository. [10.5441/001/1.593](https://doi.org/10.5441/001/1.593)                |
+| Montagu's Harrier        | _Circus pygargus_          | CC0 1.0      | Trierweiler C, Klaassen RHG, Drent RH, Exo K, Komdeur J, Bairlein F, Koks BJ (2013). Movebank Data Repository. [10.5441/001/1.tb272jc1](https://doi.org/10.5441/001/1.tb272jc1)     |
+| European Honey Buzzard   | _Pernis apivorus_          | CC BY-NC 4.0 | Byholm P, Mirski P, Vansteelant W (2025). Movebank Data Repository. [10.5441/001/1.335](https://doi.org/10.5441/001/1.335)                                                          |
+| Red Knot                 | _Calidris canutus_         | CC0 1.0      | Powell AN, Kalasz K (2025). Movebank Data Repository. [10.5441/001/1.654](https://doi.org/10.5441/001/1.654)                                                                        |
+| Gull-billed Tern         | _Gelochelidon nilotica_    | CC0 1.0      | Goodenough KS, Patton RT (2021). Movebank Data Repository. [10.5441/001/1.d73t7vt8](https://doi.org/10.5441/001/1.d73t7vt8)                                                         |
+| Whooper Swan             | _Cygnus cygnus_            | CC0 1.0      | Boiko D, Wikelski M, Fiedler W (2019). Movebank Data Repository. [10.5441/001/1.f89984gn](https://doi.org/10.5441/001/1.f89984gn)                                                   |
+| Plains Zebra             | _Equus burchellii_         | CC0 1.0      | Bartlam-Brooks HLA, Harris S (2013). Movebank Data Repository. [10.5441/001/1.f3550b4f](https://doi.org/10.5441/001/1.f3550b4f)                                                     |
+| Pronghorn                | _Antilocapra americana_    | CC0 1.0      | Beck JL, Hennig JD, Scasta JD (2022). Movebank Data Repository. [10.5441/001/1.74pf3n2p](https://doi.org/10.5441/001/1.74pf3n2p)                                                    |
+| Loggerhead Turtle        | _Caretta caretta_          | CC0 1.0      | Hochscheid S (2020). Movebank Data Repository. [10.5441/001/1.1f1h87r8](https://doi.org/10.5441/001/1.1f1h87r8)                                                                     |
 
 ### Software & assets
 

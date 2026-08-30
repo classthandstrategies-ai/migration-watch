@@ -26,6 +26,9 @@ pnpm-debug.log*
 !.vscode/extensions.json
 .idea/
 .DS_Store
+# AppleDouble sidecars, written automatically when the repo lives on a
+# non-HFS volume (exFAT, SMB); they shadow every real file as ._<name>.
+._*
 *.suo
 *.ntvs*
 *.njsproj
@@ -37,3 +40,6 @@ Thumbs.db
 # commands in the README). The processed, committed dataset that the app ships
 # lives at src/data/tracks.json.
 scripts/raw/
+
+# Vercel
+.vercel
